@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI簡帳</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- 首次啟動畫面 -->
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="brand-logo" style="width:54px;height:54px;font-size:24px;margin:0 auto 14px;">簡</div>
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:8px;">歡迎使用 AI簡帳</h1>
+      <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">
+        所有帳本資料與 Gemini API Key 僅保存於瀏覽器本機，不經過任何第三方伺服器。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" style="padding:12px;" onclick="App.initWithDemo()">載入示範資料</button>
+        <button class="btn btn-secondary" style="padding:12px;" onclick="App.initBlank()">建立空白帳本</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主介面骨架 -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">簡</div>
+        <div class="brand-title">AI簡帳</div>
+      </div>
+
+      <button class="nav-item active" data-page="dashboard" onclick="App.go('dashboard')">
+        <span class="nav-ico">🏠</span><span>首頁</span>
+      </button>
+      <button class="nav-item" data-page="favorites" onclick="App.go('favorites')">
+        <span class="nav-ico">⭐</span><span>我的最愛</span>
+        <span class="nav-pill num" id="navFavCount">0</span>
+      </button>
+      <button class="nav-item" data-page="records" onclick="App.go('records')">
+        <span class="nav-ico">🧾</span><span>紀錄</span>
+        <span class="nav-pill num" id="navTxCount">0</span>
+      </button>
+      <button class="nav-item" data-page="analytics" onclick="App.go('analytics')">
+        <span class="nav-ico">📊</span><span>分析</span>
+      </button>
+      <button class="nav-item" data-page="settings" onclick="App.go('settings')">
+        <span class="nav-ico">⚙️</span><span>設定</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-box" onclick="App.go('settings')" title="前往 API 設定">
+          <span class="status-dot demo" id="sidebarAiDot"></span>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarAiLabel">示範模式</div>
+            <div style="font-size:11px;color:var(--text-secondary);" id="sidebarAiSub">前往 API 設定</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title" id="pageTitle">首頁</div>
+        <div class="topbar-date num" id="headerLocalDate"></div>
+      </header>
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- 手機底部導覽列 -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" data-page="dashboard" onclick="App.go('dashboard')"><span>🏠</span>首頁</button>
+    <button class="mobile-nav-btn" data-page="favorites" onclick="App.go('favorites')"><span>⭐</span>我的最愛</button>
+    <button class="mobile-nav-btn" data-page="records" onclick="App.go('records')"><span>🧾</span>紀錄</button>
+    <button class="mobile-nav-btn" data-page="analytics" onclick="App.go('analytics')"><span>📊</span>分析</button>
+    <button class="mobile-nav-btn" data-page="settings" onclick="App.go('settings')"><span>⚙️</span>設定</button>
+  </nav>
+
+  <!-- 浮動按鈕：今天吃什麼 -->
+  <button class="fab-eat" onclick="App.openEatModal()">
+    <span>🍽️</span>
+    <span>今天吃什麼</span>
+  </button>
+
+  <!-- 通用彈窗容器 -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)App.closeModal()">
+    <div id="modalBox" class="modal"></div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- 核心模組腳本（相對路徑，支援 GitHub Pages 子路徑） -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/ai-service.js"></script>
+  <script src="./js/recommender.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
